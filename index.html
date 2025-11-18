@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steel Trade Insights Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        },
+                        secondary: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 h-full">
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <custom-sidebar></custom-sidebar>
+            
+            <div class="md:col-span-9 space-y-8">
+                <section class="bg-white rounded-xl shadow-md p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Trade Data Overview</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-primary-100 rounded-lg p-4 border-l-4 border-primary-500">
+                            <h3 class="text-sm font-medium text-gray-500">Total Value (INR)</h3>
+                            <p class="text-2xl font-bold text-gray-800">₹2.8 Cr</p>
+                            <div class="flex items-center mt-2">
+                                <i data-feather="trending-up" class="text-green-500 mr-1"></i>
+                                <span class="text-sm text-green-500">12% YoY</span>
+                            </div>
+                        </div>
+                        <div class="bg-purple-100 rounded-lg p-4 border-l-4 border-purple-500">
+                            <h3 class="text-sm font-medium text-gray-500">Duty Paid (INR)</h3>
+                            <p class="text-2xl font-bold text-gray-800">₹1.0 Cr</p>
+                            <div class="flex items-center mt-2">
+                                <i data-feather="trending-down" class="text-red-500 mr-1"></i>
+                                <span class="text-sm text-red-500">5% YoY</span>
+                            </div>
+                        </div>
+                        <div class="bg-secondary-100 rounded-lg p-4 border-l-4 border-secondary-500">
+                            <h3 class="text-sm font-medium text-gray-500">Grand Total (INR)</h3>
+                            <p class="text-2xl font-bold text-gray-800">₹3.8 Cr</p>
+                            <div class="flex items-center mt-2">
+                                <i data-feather="trending-up" class="text-green-500 mr-1"></i>
+                                <span class="text-sm text-green-500">8% YoY</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-2xl font-bold text-gray-800">Year-wise Summary</h2>
+                        <div class="flex space-x-2">
+                            <button class="px-3 py-1 bg-primary-500 text-white rounded-md text-sm">Export</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Year</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total Value (INR)</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duty Paid (INR)</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Grand Total</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">YoY Growth</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">2022</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₹2,800,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₹1,000,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₹3,800,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-green-500">+35.7%</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₹2,500,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₹900,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₹3,400,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-red-500">-10.5%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">Top HSN Codes</h2>
+                        <div class="h-64">
+                            <canvas id="hsnChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">Category Distribution</h2>
+                        <div class="h-64">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/sidebar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script>feather.replace();</script>
+<script src="https://huggingface.co/deepsite/deepsite-badge.js"></script>
+</body>
+</html>
